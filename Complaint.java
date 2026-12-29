@@ -2,99 +2,80 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.mycompany.hostelmaintenancesystem;
+package com.mycompany.oopproject;
 
 /**
  *
- * @author Syaza
+ * @author user
  */
 import java.time.LocalDate;
-
 public class Complaint {
-
     private String complaintId;
     private String description;
     private LocalDate complaintDate;
     private String status;
     private String category;
-    private String matricNumber;
-    private String studentName;
-    private String email;
-    private String roomNumber;
-    private String contactNumber;
-    private String mahallahName;
-
-    public Complaint(
-        String complaintId,
-        String description,
-        LocalDate complaintDate,
-        String status,
-        String category,
-        String matricNumber,
-        String studentName,
-        String email,
-        String roomNumber,
-        String contactNumber,
-        String mahallahName
-    ) {
+    public Complaint() {
+    }
+    public Complaint(String complaintId, String description, String category) {
         this.complaintId = complaintId;
         this.description = description;
-        this.complaintDate = complaintDate;
-        this.status = status;
         this.category = category;
-        this.matricNumber = matricNumber;
-        this.studentName = studentName;
-        this.email = email;
-        this.roomNumber = roomNumber;
-        this.contactNumber = contactNumber;
-        this.mahallahName = mahallahName;
+        this.complaintDate = LocalDate.now();
+        this.status = "Pending";
     }
-
+    public void submitComplaint() {
+        this.complaintDate = LocalDate.now();
+        this.status = "Submitted";
+        System.out.println("Complaint " + complaintId + " submitted successfully.");
+    }
+    public void updateStatus(String newStatus) {
+        this.status = newStatus;
+        System.out.println("Complaint " + complaintId + " status updated to: " + newStatus);
+    }
+    public void viewComplaintDetails() {
+        System.out.println(" Complaint Details ");
+        System.out.println("Complaint ID : " + complaintId);
+        System.out.println("Description  : " + description);
+        System.out.println("Date         : " + complaintDate);
+        System.out.println("Status       : " + status);
+        System.out.println("Category     : " + category);
+    }
     public String getComplaintId() {
         return complaintId;
     }
-
+    public void setComplaintId(String complaintId) {
+        this.complaintId = complaintId;
+    }
     public String getDescription() {
         return description;
     }
-
+    public void setDescription(String description) {
+        this.description = description;
+    }
     public LocalDate getComplaintDate() {
         return complaintDate;
     }
-
+    public void setComplaintDate(LocalDate complaintDate) {
+        this.complaintDate = complaintDate;
+    }
     public String getStatus() {
         return status;
     }
-
+    public void setStatus(String status) {
+        this.status = status;
+    }
     public String getCategory() {
         return category;
     }
-
-    public String getMatricNumber() {
-        return matricNumber;
+    public void setCategory(String category) {
+        this.category = category;
     }
-
-    public String getStudentName() {
-        return studentName;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public String getRoomNumber() {
-        return roomNumber;
-    }
-
-    public String getContactNumber() {
-        return contactNumber;
-    }
-
-    public String getMahallahName() {
-        return mahallahName;
-    }
-
-    public void updateStatus(String status) {
-        this.status = status;
+    public String getDetails() {
+        return "Complaint ID : " + complaintId
+                + "\nDescription  : " + description
+                + "\nDate         : " + complaintDate
+                + "\nStatus       : " + status
+                + "\nCategory     : " + category;
     }
 }
